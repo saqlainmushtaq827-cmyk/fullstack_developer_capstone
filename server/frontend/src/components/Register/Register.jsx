@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 
 const Register = () => {
+
     const [formData, setFormData] = useState({
         username: "",
         first_name: "",
@@ -11,17 +12,19 @@ const Register = () => {
     });
 
     const handleChange = (event) => {
-        setFormData({
-            ...formData,
-            [event.target.name]: event.target.value
-        });
+        const { name, value } = event.target;
+
+        setFormData((previousData) => ({
+            ...previousData,
+            [name]: value
+        }));
     };
 
     const handleSubmit = async (event) => {
         event.preventDefault();
 
         try {
-            const response = await fetch("/django/register", {
+            const response = await fetch("/djangoapp/register", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -29,8 +32,10 @@ const Register = () => {
                 body: JSON.stringify(formData)
             });
 
+            const result = await response.json();
+
             if (!response.ok) {
-                throw new Error("Registration failed");
+                throw new Error(result.message || "Registration failed");
             }
 
             alert("Registration successful!");
@@ -44,27 +49,37 @@ const Register = () => {
             });
 
         } catch (error) {
-            console.error(error);
-            alert("Unable to register. Check your server endpoint.");
+            console.error("Registration error:", error);
+            alert(error.message || "Unable to register.");
         }
     };
 
     return (
-        <div className="container mt-5">
+
+        <div className="container mt-5 mb-5">
+
             <div className="row justify-content-center">
+
                 <div className="col-md-6">
+
                     <div className="card shadow p-4">
 
-                        <h2 className="text-center mb-4">Sign-up</h2>
+                        <h2 className="text-center mb-4">
+                            Sign-up
+                        </h2>
 
                         <form onSubmit={handleSubmit}>
 
                             <div className="mb-3">
-                                <label className="form-label">Username</label>
+                                <label className="form-label">
+                                    Username
+                                </label>
+
                                 <input
-                                    className="form-control"
                                     type="text"
                                     name="username"
+                                    className="form-control"
+                                    placeholder="Enter username"
                                     value={formData.username}
                                     onChange={handleChange}
                                     required
@@ -72,11 +87,15 @@ const Register = () => {
                             </div>
 
                             <div className="mb-3">
-                                <label className="form-label">First Name</label>
+                                <label className="form-label">
+                                    First Name
+                                </label>
+
                                 <input
-                                    className="form-control"
                                     type="text"
                                     name="first_name"
+                                    className="form-control"
+                                    placeholder="Enter first name"
                                     value={formData.first_name}
                                     onChange={handleChange}
                                     required
@@ -84,11 +103,15 @@ const Register = () => {
                             </div>
 
                             <div className="mb-3">
-                                <label className="form-label">Last Name</label>
+                                <label className="form-label">
+                                    Last Name
+                                </label>
+
                                 <input
-                                    className="form-control"
                                     type="text"
                                     name="last_name"
+                                    className="form-control"
+                                    placeholder="Enter last name"
                                     value={formData.last_name}
                                     onChange={handleChange}
                                     required
@@ -96,11 +119,15 @@ const Register = () => {
                             </div>
 
                             <div className="mb-3">
-                                <label className="form-label">Email</label>
+                                <label className="form-label">
+                                    Email
+                                </label>
+
                                 <input
-                                    className="form-control"
                                     type="email"
                                     name="email"
+                                    className="form-control"
+                                    placeholder="Enter email"
                                     value={formData.email}
                                     onChange={handleChange}
                                     required
@@ -108,11 +135,15 @@ const Register = () => {
                             </div>
 
                             <div className="mb-3">
-                                <label className="form-label">Password</label>
+                                <label className="form-label">
+                                    Password
+                                </label>
+
                                 <input
-                                    className="form-control"
                                     type="password"
                                     name="password"
+                                    className="form-control"
+                                    placeholder="Enter password"
                                     value={formData.password}
                                     onChange={handleChange}
                                     required
@@ -127,9 +158,13 @@ const Register = () => {
                             </button>
 
                         </form>
+
                     </div>
+
                 </div>
+
             </div>
+
         </div>
     );
 };
