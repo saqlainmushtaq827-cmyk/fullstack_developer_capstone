@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # Cars Dealership
 
@@ -31,3 +32,6 @@ Saqlain
 
 ## Repository
 https://github.com/saqlain/dealership_project
+=======
+# dealership_project
+>>>>>>> b56cafc17a159d613c67f0e05f13be97c3b11a83
